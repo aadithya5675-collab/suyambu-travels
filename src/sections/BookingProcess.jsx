@@ -61,7 +61,7 @@ export function BookingProcess({ enableGSAP = true }) {
   const steps = [
     { title: "Choose your vehicle", desc: "Select a vehicle suitable for your group size and outstation travel needs.", note: null },
     { title: "Call or WhatsApp", desc: <>Contact Suyambu Travels at <a href={`tel:${businessData.phoneTel}`} style={{ fontWeight: 700, textDecoration: 'underline', color: 'inherit' }}>{businessData.phoneDisplay}</a> to discuss your travel itinerary.</>, note: null },
-    { title: "Confirm with advance", desc: `${businessData.advance} advance payment is required to confirm your ride booking.`, note: `*Advance payment is ${businessData.advancePolicy.toLowerCase()}.` },
+    { title: "Confirm with advance", desc: "An advance payment is required to confirm your ride booking.", note: `*Advance payment is ${businessData.advancePolicy.toLowerCase()}.` },
     { title: "Start your journey", desc: "Complete the remaining booking details and enjoy your drive anywhere you wish.", note: null }
   ];
 
@@ -71,7 +71,7 @@ export function BookingProcess({ enableGSAP = true }) {
         <div className="booking-layout">
           {/* Sticky Left Image (Enters from Left <-) */}
           <div className="booking-image-sticky" ref={leftImageRef}>
-            <img src="/assets/booking/booking-step.jpg" alt="Outstation Journey Suyambu Travels" loading="lazy" />
+            <img src="/assets/booking/booking-step.webp" alt="Outstation Journey Suyambu Travels" loading="lazy" />
           </div>
 
           {/* Right Timeline Steps (Enters from Right ->) */}

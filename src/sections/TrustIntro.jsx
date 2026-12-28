@@ -3,7 +3,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { RevealText } from '../components/RevealText';
 import { motionDistance } from '../motion/motionTokens';
-import { RoutePathAccent } from '../components/motion/RoutePathAccent';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -63,9 +62,6 @@ export function TrustIntro({ enableAnimation = true }) {
                 <RevealText as="span" delay={0} className="heading-md" style={{ marginBottom: 0 }}>YEARS</RevealText>
                 <RevealText as="span" delay={0} className="heading-md" style={{ color: 'var(--color-text-muted)' }}>ON THE ROAD</RevealText>
               </div>
-              <div className="trust-route-wrap">
-                <RoutePathAccent isStatic={!enableAnimation} />
-              </div>
             </div>
           </div>
 
@@ -88,7 +84,7 @@ export function TrustIntro({ enableAnimation = true }) {
                 <span className="trust-stat-lbl">Years Experience</span>
               </RevealText>
               <RevealText as="div" delay={0} className="trust-stat">
-                <span className="trust-stat-val">05</span>
+                <span className="trust-stat-val">03</span>
                 <span className="trust-stat-lbl">Vehicle Options</span>
               </RevealText>
               <RevealText as="div" delay={0} className="trust-stat">

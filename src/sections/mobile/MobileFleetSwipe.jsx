@@ -78,11 +78,7 @@ export function MobileFleetSwipe({ vehicles, onBook }) {
                   <span>{v.ac ? 'AC' : 'Non-AC'}</span>
                 </span>
               </div>
-              <div style={{ marginTop: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div>
-                  <span style={{ fontWeight: 700, fontSize: '1.05rem', color: 'var(--color-text-dark)' }}>{v.price}</span>
-                  {v.package && <span className="body-sm" style={{ color: 'var(--color-text-muted)', fontSize: '0.75rem', display: 'block' }}>/ {v.package}</span>}
-                </div>
+              <div style={{ marginTop: '12px', display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
                 <button 
                   onClick={() => onBook(v.id)}
                   className="mobile-fleet-enquire-btn"

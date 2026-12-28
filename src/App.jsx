@@ -6,26 +6,21 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useMediaQuery } from './utils/useMediaQuery';
 import { AdaptivePerformanceProvider } from './adaptive/AdaptivePerformanceProvider';
 import { useAdaptivePerformance } from './adaptive/useAdaptivePerformance';
-import { AdaptiveDebugOverlay } from './components/adaptive/AdaptiveDebugOverlay';
 
 // Desktop Sections
 import { Navbar } from './components/Navbar';
 import { Hero } from './sections/Hero';
 import { TrustIntro } from './sections/TrustIntro';
 import { SignatureFleet } from './sections/SignatureFleet';
-import { VehicleChooser } from './sections/VehicleChooser';
-import { Pricing } from './sections/Pricing';
 import { BookingProcess } from './sections/BookingProcess';
 import { TravelCTA } from './sections/TravelCTA';
 import { Footer } from './sections/Footer';
 
 // Mobile-Optimized Presentation Sections (<= 768px)
-import { MobileHero } from './sections/mobile/MobileHero';
 import { MobileFleetSwipe } from './sections/mobile/MobileFleetSwipe';
-import { MobileVehicleChooser } from './sections/mobile/MobileVehicleChooser';
-import { MobilePricingAccordion } from './sections/mobile/MobilePricingAccordion';
 import { MobileBookingProcess } from './sections/mobile/MobileBookingProcess';
 import { MobileTravelCTA } from './sections/mobile/MobileTravelCTA';
+import { MobileActionBar } from './sections/mobile/MobileActionBar';
 import { MobileFooter } from './sections/mobile/MobileFooter';
 
 // Shared Components
@@ -38,7 +33,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 function AppContent() {
   const isMobile = useMediaQuery('(max-width: 768px)');
-  const { features, isTabVisible } = useAdaptivePerformance();
+  const { features } = useAdaptivePerformance();
   const [bookingPanelOpen, setBookingPanelOpen] = useState(false);
   const [selectedVehicleId, setSelectedVehicleId] = useState(null);
 
@@ -88,43 +83,35 @@ function AppContent() {
       <Navbar onBook={handleOpenBooking} />
       
       <main>
+        <Hero vehicles={vehicles} onBook={handleOpenBooking} />
         {isMobile ? (
           /* Mobile-Optimized View (<= 768px): Speed, Decision, Conversion */
           <>
-            <MobileHero onBook={handleOpenBooking} />
             <MobileFleetSwipe vehicles={vehicles} onBook={handleOpenBooking} />
-            <MobileVehicleChooser vehicles={vehicles} onBook={handleOpenBooking} />
-            <MobilePricingAccordion vehicles={vehicles} onBook={handleOpenBooking} />
+            <TrustIntro enableAnimation={false} />
             <MobileBookingProcess />
             <MobileTravelCTA />
           </>
         ) : (
           /* Desktop & Laptop View (>= 769px): Full Cinematic Spatial Storytelling Architecture */
           <>
-            <Hero 
-              onBook={handleOpenBooking} 
-              enable3D={features.hero3D} 
-              enableGSAP={Boolean(features.cinematicGSAP)} 
-              webglMaxDpr={features.webglMaxDpr}
-              isTabVisible={isTabVisible}
-            />
-            <TrustIntro enableAnimation={features.animeRoute} />
+            <TrustIntro enableAnimation={Boolean(features.cinematicGSAP)} />
             <SignatureFleet 
               vehicles={vehicles} 
               onBook={handleOpenBooking} 
               enableSpatial={features.cinematicGSAP === true} 
               preloadImages={features.preloadFleetImages}
             />
-            <VehicleChooser vehicles={vehicles} onBook={handleOpenBooking} enableGSAP={Boolean(features.cinematicGSAP)} />
-            <Pricing vehicles={vehicles} onBook={handleOpenBooking} enableGSAP={Boolean(features.cinematicGSAP)} />
             <BookingProcess enableGSAP={Boolean(features.cinematicGSAP)} />
-            <TravelCTA enableShader={features.shader} enableGSAP={Boolean(features.cinematicGSAP)} />
+            <TravelCTA enableGSAP={Boolean(features.cinematicGSAP)} />
           </>
         )}
       </main>
 
       {isMobile ? <MobileFooter /> : <Footer enableGSAP={Boolean(features.cinematicGSAP)} />}
       
+      {isMobile && <MobileActionBar />}
+
       <Suspense fallback={null}>
         <BookingPanel 
           isOpen={bookingPanelOpen} 
@@ -134,7 +121,6 @@ function AppContent() {
         />
       </Suspense>
 
-      <AdaptiveDebugOverlay />
     </>
   );
 }

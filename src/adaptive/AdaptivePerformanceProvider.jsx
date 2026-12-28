@@ -15,7 +15,7 @@ export function AdaptivePerformanceProvider({ children }) {
   const [runtimeMetrics, setRuntimeMetrics] = useState({});
   const [hasDowngraded, setHasDowngraded] = useState(false);
 
-  // 2. Query Parameter Overrides (?perf=high|standard|light|static & ?adaptiveDebug=1)
+  // 2. Query Parameter Overrides (?perf=high|standard|light|static)
   const [overrideTier, setOverrideTierState] = useState(() => {
     if (typeof window === 'undefined') return null;
     try {
@@ -29,16 +29,6 @@ export function AdaptivePerformanceProvider({ children }) {
     }
     return null;
   });
-
-  const debugMode = useMemo(() => {
-    if (typeof window === 'undefined') return false;
-    try {
-      const params = new URLSearchParams(window.location.search);
-      return params.get('adaptiveDebug') === '1' || params.has('debug');
-    } catch {
-      return false;
-    }
-  }, []);
 
   const setOverrideTier = useCallback((newTier) => {
     if (!newTier || Object.values(PERFORMANCE_TIERS).includes(newTier)) {
@@ -117,10 +107,9 @@ export function AdaptivePerformanceProvider({ children }) {
     features,
     isTabVisible,
     fps: runtimeMetrics.avgFps ?? null,
-    debugMode,
     overrideTier,
     setOverrideTier
-  }), [currentTier, capabilities, network, features, isTabVisible, runtimeMetrics.avgFps, debugMode, overrideTier, setOverrideTier]);
+  }), [currentTier, capabilities, network, features, isTabVisible, runtimeMetrics.avgFps, overrideTier, setOverrideTier]);
 
   return (
     <AdaptivePerformanceContext.Provider value={contextValue}>

@@ -5,7 +5,7 @@ export function MobileBookingProcess() {
   const steps = [
     { num: '01', title: 'Choose vehicle', desc: 'Select model for your group size.' },
     { num: '02', title: 'Contact us', desc: `Call or WhatsApp ${businessData.phone}.` },
-    { num: '03', title: 'Pay advance', desc: `${businessData.advance} non-refundable advance.` },
+    { num: '03', title: 'Pay advance', desc: 'A non-refundable advance confirms your ride.' },
     { num: '04', title: 'Start journey', desc: 'Enjoy comfortable outstation travel.' }
   ];
 

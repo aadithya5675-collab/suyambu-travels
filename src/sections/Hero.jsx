@@ -1,132 +1,103 @@
-import React, { useRef, useEffect, useState, lazy, Suspense } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import React, { useEffect, useRef, useState } from 'react';
 import { Button } from '../components/Button';
-import { RevealText } from '../components/RevealText';
-import { CinematicShaderImage } from '../motion/shaders/CinematicShaderImage';
+import { SeatIcon, AirConditionerIcon } from '../components/icons/Icons';
+import { useAdaptivePerformance } from '../adaptive/useAdaptivePerformance';
+import { businessData } from '../data/business';
 
-gsap.registerPlugin(ScrollTrigger);
+const SWIPE_DISTANCE = 40;
 
-// Lazy-load the subtle 3D Route Ribbon visual
-const HeroRouteRibbon = lazy(() => import('../components/3d/HeroRouteRibbon'));
+export function Hero({ vehicles, onBook }) {
+  const { features } = useAdaptivePerformance();
+  const [index, setIndex] = useState(0);
+  const [loadAll, setLoadAll] = useState(false);
+  const startX = useRef(null);
+  const car = vehicles[index];
 
-export function Hero({ onBook, enable3D = false, enableGSAP = true, webglMaxDpr = 1.5, isTabVisible = true }) {
-  const heroRef = useRef(null);
-  const bgRef = useRef(null);
-  const overlayRef = useRef(null);
-  const contentRef = useRef(null);
-  const [mounted3D, setMounted3D] = useState(false);
-
+  // Only the first photo competes with the page load; the others follow so switching is instant.
   useEffect(() => {
-    if (enable3D) {
-      // Delay mounting 3D visual slightly after critical first paint to protect LCP
-      const timer = setTimeout(() => setMounted3D(true), 250);
-      return () => clearTimeout(timer);
-    } else {
-      setMounted3D(false);
-    }
-  }, [enable3D]);
-
-  const [inView, setInView] = useState(true);
-
-  useEffect(() => {
-    if (!heroRef.current) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      setInView(entry.isIntersecting);
-    }, { rootMargin: '100px' });
-    observer.observe(heroRef.current);
-    return () => observer.disconnect();
+    const start = () => setLoadAll(true);
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+    return () => window.removeEventListener('load', start);
   }, []);
 
-  useEffect(() => {
-    if (!enableGSAP) return;
+  const select = (next) => setIndex((next + vehicles.length) % vehicles.length);
 
-    let ctx = gsap.context(() => {
-      // Scroll Parallax (Subtle depth on scroll down)
-      gsap.to(bgRef.current, {
-        y: '10%',
-        ease: 'none',
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true
-        }
-      });
-      
-      gsap.to(contentRef.current, {
-        y: '25%',
-        opacity: 0,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: heroRef.current,
-          start: 'top top',
-          end: '60% top',
-          scrub: true
-        }
-      });
-    }, heroRef);
-
-    return () => ctx.revert();
-  }, [enableGSAP]);
+  const handleKeyDown = (e) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    select(index + step);
+  };
+  const handlePointerUp = (e) => {
+    if (startX.current === null) return;
+    const moved = e.clientX - startX.current;
+    startX.current = null;
+    if (Math.abs(moved) > SWIPE_DISTANCE) select(index + (moved < 0 ? 1 : -1));
+  };
+  const handlePointerMove = (e) => {
+    if (e.pointerType !== 'mouse' || features.cinematicGSAP !== true) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--tilt-x', `${((e.clientX - box.left) / box.width - 0.5) * 8}deg`);
+    e.currentTarget.style.setProperty('--tilt-y', `${(0.5 - (e.clientY - box.top) / box.height) * 6}deg`);
+  };
+  const resetTilt = (e) => {
+    e.currentTarget.style.removeProperty('--tilt-x');
+    e.currentTarget.style.removeProperty('--tilt-y');
+  };
 
   return (
-    <section ref={heroRef} className="hero" id="home">
-      <div className="hero-bg-container">
-        <div ref={bgRef} style={{ width: '100%', height: '100%' }}>
-          <CinematicShaderImage 
-            src="/assets/hero/hero-bg.jpg" 
-            alt="Outstation Journey" 
-            className="hero-bg-image" 
-            eager={true} 
-            enableShader={false}
-          />
+    <section className="hero" id="home">
+      <div className="container hero-grid">
+        <div className="hero-content">
+          <span className="eyebrow">COIMBATORE • OUTSTATION TRAVEL</span>
+          <h1 className="heading-xl">Your Journey.<br />Our Drive.</h1>
+          <p className="hero-subtitle">
+            {businessData.experience} of comfortable AC travel from Coimbatore, wherever your journey takes you.
+          </p>
         </div>
-        <div ref={overlayRef} className="hero-overlay"></div>
-        
-        {/* Subtle 3D Route Ribbon (Lazy-loaded, High Tier Desktop only) */}
-        {mounted3D && (
-          <Suspense fallback={null}>
-            <HeroRouteRibbon isVisible={inView && isTabVisible} dpr={webglMaxDpr} />
-          </Suspense>
-        )}
-      </div>
 
-      <div className="container">
-        <div ref={contentRef} className="hero-content">
-          <RevealText as="span" delay={0} className="eyebrow hero-eyebrow" text="COIMBATORE • OUTSTATION TRAVEL" />
-          
-          <h1 className="heading-xl">
-            <RevealText as="span" delay={0} text="Your Journey." />
-            <RevealText as="span" delay={0} text="Our Drive." />
-          </h1>
-
-          <div style={{ overflow: 'hidden', marginBottom: '44px' }}>
-            <RevealText as="p" className="hero-subtitle" delay={0} style={{ marginBottom: 0 }}>
-              Comfortable AC travel from Coimbatore,<br/>wherever your journey takes you.
-            </RevealText>
-          </div>
-
-          <div className="hero-cta-group">
-            <RevealText as="span" delay={0}>
-              <Button variant="white" onClick={() => onBook(null)}>
-                Book Your Ride
-              </Button>
-            </RevealText>
-            <RevealText as="span" delay={0}>
-              <Button variant="outline-light" href="#fleet">
-                Explore Fleet
-              </Button>
-            </RevealText>
-          </div>
-
-          <div className="hero-bottom-bar">
-            {['Saravanampatti, Coimbatore', 'Outstation Travel', 'Call / WhatsApp Booking'].map((text) => (
-              <RevealText as="div" delay={0} key={text} className="hero-chip">
-                {text}
-              </RevealText>
+        <div
+          className="hero-stage"
+          role="group"
+          tabIndex={0}
+          aria-label="Car photos. Use the left and right arrow keys to change car."
+          onKeyDown={handleKeyDown}
+          onPointerDown={(e) => { startX.current = e.clientX; e.currentTarget.setPointerCapture(e.pointerId); }}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={() => { startX.current = null; }}
+          onPointerMove={handlePointerMove}
+          onPointerLeave={resetTilt}
+        >
+          <div className="hero-photos">
+            {vehicles.map((v, i) => (i === 0 || loadAll || i === index) && (
+              <img
+                key={v.id}
+                className={i === index ? 'active' : ''}
+                src={v.image}
+                alt={v.name}
+                aria-hidden={i !== index}
+                width="1024"
+                height="1024"
+                fetchPriority={i === 0 ? 'high' : 'low'}
+                draggable="false"
+              />
             ))}
           </div>
+        </div>
+
+        <div className="hero-panel">
+          <div className="hero-tabs" role="group" aria-label="Choose a car">
+            {vehicles.map((v, i) => (
+              <button key={v.id} type="button" aria-pressed={i === index} onClick={() => select(i)}>{v.name}</button>
+            ))}
+          </div>
+          <div className="hero-specs" aria-live="polite">
+            <strong>{car.name}</strong>
+            <span><SeatIcon size={16} />{car.seats} Seater</span>
+            <span><AirConditionerIcon size={16} />AC</span>
+          </div>
+          <Button variant="white" onClick={() => onBook(car.id)}>{`Book ${car.name}`}</Button>
         </div>
       </div>
     </section>

@@ -43,7 +43,7 @@ export function TravelCTA({ enableGSAP = true }) {
     <section ref={ctaRef} className="cta-section" id="contact">
       <div className="cta-bg-wrap" ref={bgRef}>
         <img 
-          src="/assets/cta/cta-bg.jpg" 
+          src="/assets/cta/cta-bg.webp" 
           alt="Outstation Road Journey Landscape" 
           className="cta-bg-img" 
           style={{ width: '100%', height: '100%', objectFit: 'cover' }}

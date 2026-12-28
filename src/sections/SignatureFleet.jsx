@@ -65,7 +65,7 @@ export function SignatureFleet({ vehicles, onBook, enableSpatial = true, preload
 
         const getScrollAmount = () => -(track.scrollWidth - window.innerWidth + 80);
 
-        // Horizontal Track Scrub: Moves Right -> Left (Dzire <- Crysta <- Hycross <- Tempo <- Urbania)
+        // Horizontal Track Scrub: Moves Right -> Left
         const horizontalTween = gsap.to(track, {
           x: getScrollAmount,
           ease: 'none'
@@ -133,7 +133,7 @@ export function SignatureFleet({ vehicles, onBook, enableSpatial = true, preload
                   <h3 className="heading-lg" style={{ marginBottom: '8px' }}>{v.name}</h3>
                   
                   {/* Kokonut-inspired Spec Badges */}
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', marginBottom: '24px', flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '32px', flexWrap: 'wrap' }}>
                     <span className="body-md" style={{ color: 'var(--color-text-muted)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                       <SeatIcon size={16} />
                       {v.seats} Seater
@@ -145,10 +145,6 @@ export function SignatureFleet({ vehicles, onBook, enableSpatial = true, preload
                     </span>
                   </div>
 
-                  <div style={{ marginBottom: '32px' }}>
-                    <span className="heading-md" style={{ color: 'var(--color-green-dark)' }}>{v.price}</span>
-                    {v.package && <span className="body-sm" style={{ color: 'var(--color-text-muted)', display: 'block' }}>/ {v.package}</span>}
-                  </div>
                   
                   <motion.button 
                     className="btn-pill btn-pill-dark"
@@ -190,7 +186,7 @@ export function SignatureFleet({ vehicles, onBook, enableSpatial = true, preload
           </div>
           <div className="fleet-spatial-progress">
             <span className="fleet-spatial-counter">
-              0{activeVehicleIndex + 1} / 05
+              0{activeVehicleIndex + 1} / 0{vehicles.length}
             </span>
           </div>
         </div>
@@ -208,7 +204,7 @@ export function SignatureFleet({ vehicles, onBook, enableSpatial = true, preload
                     <h3 className="heading-lg" style={{ marginBottom: '8px' }}>{v.name}</h3>
                     
                     {/* Kokonut-inspired Spec Badges */}
-                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '12px', marginBottom: '24px', flexWrap: 'wrap' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '32px', flexWrap: 'wrap' }}>
                       <span className="body-md" style={{ color: 'var(--color-text-muted)', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                         <SeatIcon size={16} />
                         {v.seats} Seater
@@ -220,10 +216,6 @@ export function SignatureFleet({ vehicles, onBook, enableSpatial = true, preload
                       </span>
                     </div>
 
-                    <div style={{ marginBottom: '32px' }}>
-                      <span className="heading-md" style={{ color: 'var(--color-green-dark)' }}>{v.price}</span>
-                      {v.package && <span className="body-sm" style={{ color: 'var(--color-text-muted)', display: 'block' }}>/ {v.package}</span>}
-                    </div>
                     
                     {/* Motion micro-press on button */}
                     <motion.button 

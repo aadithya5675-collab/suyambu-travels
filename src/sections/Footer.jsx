@@ -60,7 +60,6 @@ export function Footer({ enableGSAP = true }) {
             <ul className="footer-links">
               <li><a href="#home" className="footer-link">Home</a></li>
               <li><a href="#fleet" className="footer-link">Fleet</a></li>
-              <li><a href="#pricing" className="footer-link">Pricing</a></li>
               <li><a href="#booking" className="footer-link">Booking</a></li>
               <li><a href="#contact" className="footer-link">Contact</a></li>
             </ul>
