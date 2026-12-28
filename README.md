@@ -12,12 +12,11 @@
   <img alt="React 19" src="https://img.shields.io/badge/React-19-70a5fd?style=for-the-badge&logo=react&logoColor=white&labelColor=1a1b27">
   <img alt="Vite" src="https://img.shields.io/badge/Vite-8-bf91f3?style=for-the-badge&logo=vite&logoColor=white&labelColor=1a1b27">
   <img alt="GSAP" src="https://img.shields.io/badge/GSAP-ScrollTrigger-70a5fd?style=for-the-badge&logo=greensock&logoColor=white&labelColor=1a1b27">
-  <img alt="Three.js" src="https://img.shields.io/badge/Three.js-R3F-bf91f3?style=for-the-badge&logo=threedotjs&logoColor=white&labelColor=1a1b27">
   <img alt="Lenis" src="https://img.shields.io/badge/Lenis-smooth_scroll-70a5fd?style=for-the-badge&labelColor=1a1b27">
 </p>
 
 <p align="center">
-  <img src="public/assets/hero/hero-bg.jpg" alt="Suyambu Travels hero image" width="720">
+  <img src="public/assets/vehicles/innova-crysta.webp" alt="Innova Crysta" width="720">
 </p>
 
 ---
@@ -34,7 +33,6 @@
 - [Technology Stack](#technology-stack)
 - [Project Structure](#project-structure)
 - [Development & Build Scripts](#development--build-scripts)
-- [Engineering Docs](#engineering-docs)
 - [Author](#author)
 
 ---
@@ -43,7 +41,7 @@
 
 Production-quality web application for **Suyambu Travels**, an outstation travel and vehicle rental business based in Saravanampatti, Coimbatore, Tamil Nadu.
 
-The site presents the fleet, passenger-based vehicle selection, package pricing and a short booking process, and routes every enquiry straight to the business by phone call or WhatsApp.
+The site presents the fleet, an interactive photo viewer and a short booking process, and routes every enquiry straight to the business by phone call or WhatsApp.
 
 ---
 
@@ -55,20 +53,17 @@ The site presents the fleet, passenger-based vehicle selection, package pricing 
 
 | Section | Motion |
 | --- | --- |
-| **Hero** | Restrained vertical parallax (`↓`) |
+| **Hero** | Car photo viewer: tabs, swipe, arrow keys, pointer tilt |
 | **Trust** | Split horizontal reveal & drift exit (`← →`) |
-| **Signature Fleet** | Pinned horizontal canvas (`RIGHT → LEFT`): Dzire ← Crysta ← Hycross ← Tempo ← Urbania |
-| **Vehicle Chooser** | Upward rise entrance (`↑`) |
-| **Pricing** | Progressive left-to-right row reveal (`→`) |
+| **Signature Fleet** | Pinned horizontal canvas (`RIGHT → LEFT`): Dzire ← Crysta ← Hycross |
 | **Booking Process** | Split-screen convergence & separation (`← →`) |
 | **Travel CTA** | GPU-accelerated spatial depth expansion (`◎`) |
 | **Footer** | Calm visual resting point (`↓`) |
 
-**Mobile (<= 768px)** — conversion-first compact flow (**VIEW → CHOOSE → PRICE → WHATSAPP**):
+**Mobile (<= 768px)** — conversion-first compact flow (**VIEW → CHOOSE → WHATSAPP**):
 
-- **Compact Hero**: Immediate WhatsApp/Call CTAs above the fold.
+- **Photo Hero**: Same swipeable car viewer as desktop, with the page still free to scroll.
 - **Horizontal Swipe Fleet**: Native CSS `scroll-snap-type: x mandatory` cards with interactive dot indicators.
-- **Compact Chooser & Collapsible Pricing**: Fast passenger lookup and expandable rate list.
 - **Bottom Action Bar**: Direct one-tap Call (`tel:`) and WhatsApp access (`wa.me/`).
 
 **Tablet (769–1023px)** — clean hybrid navigation overlay.
@@ -78,9 +73,6 @@ The site presents the fleet, passenger-based vehicle selection, package pricing 
 - **GSAP & ScrollTrigger**: Spatial section choreography, pinned horizontal canvas, scrub transitions.
 - **Lenis**: Smooth scrolling, synced with ScrollTrigger.
 - **Motion (`motion/react`)**: UI micro-interactions — buttons, navbar overlay and the booking panel drawer / bottom sheet.
-- **Anime.js**: Animated route-path accent (`RoutePathAccent`).
-- **React Three Fiber + Three.js**: 3D hero route ribbon (`HeroRouteRibbon`), enabled only on high-capability devices.
-- **Shader UI (`@toriistudio/shader-ui`)**: Atmospheric visual treatment on the CTA image with a `ShaderErrorBoundary` fallback.
 
 ### 3. Engineering & Performance Enhancements
 
@@ -97,17 +89,16 @@ The site presents the fleet, passenger-based vehicle selection, package pricing 
 
 `src/adaptive/` classifies each device into one of four tiers and enables visual features accordingly:
 
-| Tier | Smooth scroll | Cinematic GSAP | Shader | 3D hero |
-| --- | :---: | :---: | :---: | :---: |
-| `static` | – | – | – | – |
-| `light` | – | reduced | – | – |
-| `standard` | yes | yes | yes | – |
-| `high` | yes | yes | yes | yes |
+| Tier | Smooth scroll | Cinematic GSAP |
+| --- | :---: | :---: |
+| `static` | – | – |
+| `light` | – | reduced |
+| `standard` | yes | yes |
+| `high` | yes | yes |
 
 - Classification combines capability detection, network detection (with a safe `unknown` fallback when `navigator.connection` is missing) and a one-time FPS probe; initial boot is capped at `standard` until the probe resolves.
 - A long-task observer with a rolling window downgrades the tier only on sustained jank.
-- WebGL rendering pauses when the tab is hidden and device-pixel-ratio is capped per tier.
-- Debug helpers: `?perf=high|standard|light|static` forces a tier and `?adaptiveDebug=1` shows a local debug overlay.
+- Debug helper: `?perf=high|standard|light|static` forces a tier.
 
 ---
 
@@ -120,8 +111,6 @@ Vehicle data lives in `src/data/vehicles.js` and business details in `src/data/b
 | Swift Dzire | 4 |
 | Innova Crysta | 7 |
 | Innova Hycross | 7 |
-| Tempo Traveller | 12 |
-| Force Urbania | 12 |
 
 ---
 
@@ -130,8 +119,7 @@ Vehicle data lives in `src/data/vehicles.js` and business details in `src/data/b
 | Area | Tools |
 | --- | --- |
 | **Framework** | React 19 + Vite |
-| **Animations** | GSAP 3.15 + ScrollTrigger, Motion, Anime.js 3.2, Lenis 1.3 |
-| **3D & Shader FX** | React Three Fiber, Three.js, `@toriistudio/shader-ui` |
+| **Animations** | GSAP 3.15 + ScrollTrigger, Motion, Lenis 1.3 |
 | **Icons & Styling** | Vanilla CSS design system tokens (`index.css`), SVG branding |
 | **Linting** | Oxlint |
 | **Hosting** | Vercel |
@@ -144,20 +132,16 @@ Vehicle data lives in `src/data/vehicles.js` and business details in `src/data/b
 suyambu-travels/
 ├── src/
 │   ├── adaptive/         # Adaptive performance engine (tiers, detection, FPS monitor)
-│   ├── components/       # Shared UI (Navbar, BookingPanel, Button, RevealText, 3D hero, etc.)
+│   ├── components/       # Shared UI (Navbar, BookingPanel, Button, RevealText, etc.)
 │   ├── data/             # Shared business & vehicle datasets (business.js, vehicles.js)
-│   ├── hooks/            # useElementSize, useInViewport, useReducedMotion
-│   ├── motion/           # Motion tokens & Shader UI components
+│   ├── motion/           # Motion tokens
 │   ├── sections/         # Desktop spatial sections (Hero, TrustIntro, SignatureFleet, etc.)
-│   ├── sections/mobile/  # Mobile presentation sections (MobileHero, MobileFleetSwipe, etc.)
+│   ├── sections/mobile/  # Mobile presentation sections (MobileFleetSwipe, etc.)
 │   ├── utils/            # Utilities (whatsapp.js, useMediaQuery.js, useBodyScrollLock.js)
 │   ├── App.jsx           # Root responsive layout switcher
 │   ├── index.css         # Canonical CSS design system tokens
 │   └── main.jsx
 ├── public/               # Static assets (hero, fleet, CTA images) & SVG favicon
-├── audit/                # Performance, bundle and correction reports
-├── legacy/               # Earlier static HTML/CSS/JS version of the site
-├── walkthrough.md        # Final engineering pass summary
 ├── package.json
 └── README.md
 ```
@@ -182,13 +166,6 @@ npm run build
 # Preview production build
 npm run preview
 ```
-
----
-
-## Engineering Docs
-
-- [`walkthrough.md`](walkthrough.md) — summary of the final engineering correction pass.
-- [`audit/`](audit) — adaptive performance report, bundle size before/after, web vitals notes and the content-strings lock.
 
 ---
 

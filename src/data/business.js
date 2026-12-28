@@ -8,7 +8,6 @@ export const businessData = {
   phoneRaw: "919842651518",
   whatsappNumber: "919842651518",
   mapsUrl: "https://maps.app.goo.gl/v22NqVGu3octLQnv6?g_st=aw",
-  advance: "₹500–₹1,000",
   advancePolicy: "Non-refundable",
   payments: ["Cash", "UPI", "Google Pay"],
   bookingOptions: ["Call", "WhatsApp"],

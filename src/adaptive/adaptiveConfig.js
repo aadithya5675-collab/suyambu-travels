@@ -14,41 +14,25 @@ export const FEATURE_POLICIES = {
   [PERFORMANCE_TIERS.STATIC]: {
     smoothScroll: false,
     cinematicGSAP: false,
-    hero3D: false,
-    shader: false,
-    animeRoute: false,
     motionDurationScale: 0,
-    webglMaxDpr: 1.0,
     preloadFleetImages: false
   },
   [PERFORMANCE_TIERS.LIGHT]: {
     smoothScroll: false,
     cinematicGSAP: 'reduced',
-    hero3D: false,
-    shader: false,
-    animeRoute: false,
     motionDurationScale: 0.7,
-    webglMaxDpr: 1.0,
     preloadFleetImages: false
   },
   [PERFORMANCE_TIERS.STANDARD]: {
     smoothScroll: true,
     cinematicGSAP: true,
-    hero3D: false,
-    shader: true,
-    animeRoute: true,
     motionDurationScale: 1.0,
-    webglMaxDpr: 1.25,
     preloadFleetImages: true
   },
   [PERFORMANCE_TIERS.HIGH]: {
     smoothScroll: true,
     cinematicGSAP: true,
-    hero3D: true,
-    shader: true,
-    animeRoute: true,
     motionDurationScale: 1.0,
-    webglMaxDpr: 1.5,
     preloadFleetImages: true
   }
 };

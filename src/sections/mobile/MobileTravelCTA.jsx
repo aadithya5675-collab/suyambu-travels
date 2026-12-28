@@ -8,7 +8,7 @@ export function MobileTravelCTA() {
   return (
     <section className="mobile-cta-section" id="contact">
       <div className="mobile-cta-bg">
-        <img src="/assets/cta/cta-bg.jpg" alt="Outstation Road Journey" loading="lazy" />
+        <img src="/assets/cta/cta-bg.webp" alt="Outstation Road Journey" loading="lazy" />
         <div className="mobile-cta-overlay" />
       </div>
 

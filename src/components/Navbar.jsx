@@ -34,7 +34,6 @@ export function Navbar({ onBook }) {
   const navItems = [
     { label: 'Home', href: '#home' },
     { label: 'Fleet', href: '#fleet' },
-    { label: 'Pricing', href: '#pricing' },
     { label: 'Booking', href: '#booking' },
     { label: 'Contact', href: '#contact' }
   ];
